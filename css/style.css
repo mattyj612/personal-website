@@ -299,7 +299,7 @@ iframe[width="100%"] { width: 100% !important; }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: flex-start;
+  justify-content: center; /* a short last row sits in the middle */
   box-sizing: border-box;
   margin: -4rem;
   padding: 2rem;
