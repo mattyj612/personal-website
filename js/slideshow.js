@@ -48,9 +48,16 @@
       load(i);
       load(i + 1);
       track.style.transition = animate ? 'transform ' + speed + 's ease' : 'none';
-      track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      // Whole-pixel slide widths and offsets: fractional ones let a hairline
+      // of the neighbouring photo show at the frame's edge.
+      var w = Math.ceil(show.getBoundingClientRect().width);
+      for (var k = 0; k < track.children.length; k++) {
+        track.children[k].style.flexBasis = w + 'px';
+      }
+      track.style.transform = 'translateX(' + (-i * w) + 'px)';
       index = i;
     }
+    window.addEventListener('resize', function () { move(index, false); });
 
     function go(step) {
       var target = index + step;

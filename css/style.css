@@ -264,9 +264,12 @@ iframe[width="100%"] { width: 100% !important; }
   justify-content: center;
   cursor: pointer;
 }
+.slideshow .slide { overflow: hidden; }
+/* Photos fill their slide edge to edge: letterboxing a near-square photo in
+ * a slightly wider frame left thin gaps where the next slide peeked through. */
 .slideshow .slide img,
-.slideshow .slide a { height: 100%; width: auto; max-width: 100%; }
-.slideshow .slide img { object-fit: contain; }
+.slideshow .slide a { display: block; width: 100%; height: 100%; }
+.slideshow .slide img { object-fit: cover; }
 
 .slideshow-arrow {
   position: absolute;
