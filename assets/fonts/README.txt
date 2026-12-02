@@ -1,22 +1,22 @@
-WILLIAMS CASLON TEXT
-====================
+FONTS
+=====
 
-The site currently renders in "Libre Caslon Text" (a free Google Font that
-closely resembles Williams Caslon Text). To switch to the real typeface:
+The site's fonts come from Adobe Fonts (web project "lyg2whe"). Each page
+loads them with this line in its <head>:
 
-1. Put your Williams Caslon Text font files in THIS folder. Ideally the four
-   styles, in .woff2 for best web performance:
+    <link rel="stylesheet" href="https://use.typekit.net/lyg2whe.css">
 
-       WilliamsCaslonText-Regular.woff2
-       WilliamsCaslonText-Italic.woff2
-       WilliamsCaslonText-Bold.woff2
-       WilliamsCaslonText-BoldItalic.woff2
+They stand in for the three typefaces on the original Cargo site, which
+Cargo licenses only for sites hosted on Cargo:
 
-   (If you only have .otf/.ttf, that's fine — update the file names in the
-   @font-face rules to match. Converting to .woff2 with an online converter
-   will make the site load faster.)
+    Williams Caslon Text       -> Adobe Caslon Pro  (body text, headings)
+    Social Condensed Variable  -> DIN 2014 Narrow   (h1 subheadings)
+    Interstate                 -> DIN 2014          (small captions)
 
-2. Open /css/style.css and UNCOMMENT the four @font-face blocks near the top.
+css/style.css scales them with font-size-adjust so text runs the same width
+as the originals and lines break in the same places.
 
-That's it — the CSS already lists "Williams Caslon Text" as the first choice,
-so it will take over as soon as the files load.
+Adobe Fonts only serves these while the Adobe account behind the web
+project has an active plan. To add or remove fonts, edit the web project at
+fonts.adobe.com; the link above stays the same. No font files live in this
+folder.

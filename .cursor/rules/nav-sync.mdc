@@ -6,8 +6,10 @@ alwaysApply: true
 # Keep navigation in sync across every page
 
 This is a static HTML/CSS site with **no build step and no shared-include mechanism**.
-The nav/sidebar (list of pages), the hamburger menu, and the footer are physically
-**copied into every HTML page**. There is no single source of truth to edit.
+The site menu (`<nav class="site-menu">` plus its hamburger toggle) and the footer
+(social icons) are physically **copied into every HTML page**. There is no single
+source of truth to edit. The homepage thumbnail grid in `index.html` also lists the
+pages (every page except Improv, matching the live site).
 
 ## The invariant
 
@@ -23,9 +25,12 @@ to match. Treat the nav/sidebar markup as one logical block that happens to be d
 
 ## Link format (extensionless)
 
-Internal links are **relative and extensionless** so they work on GitHub Pages
-(which resolves `/biking` to `biking.html`) on both a custom domain and a project
-path. Use `href="biking"`, not `href="biking.html"`. The Home link is `href="./"`.
+Page files use the same capitalised slugs as the original Cargo site
+(`Biking.html`, `University-Courses.html`, ...) so old links to matthewjordan.ca
+keep working. Internal links are **relative and extensionless** so they work on
+GitHub Pages (which resolves `/Biking` to `Biking.html`; paths are case-sensitive).
+Use `href="Biking"`, not `href="Biking.html"` or `href="biking"`. The Home link is
+`href="./"`. The current page's menu link carries `class="active"`.
 
 ## How to do it correctly
 
