@@ -9,7 +9,9 @@ This is a static HTML/CSS site with **no build step and no shared-include mechan
 The site menu (`<nav class="site-menu">` plus its hamburger toggle) and the footer
 (social icons) are physically **copied into every HTML page**. There is no single
 source of truth to edit. The homepage thumbnail grid in `index.html` also lists the
-pages (every page except Improv, matching the live site).
+pages: four tiles per row, in its own order (Wongstein is last). Improv is not in the grid; Math & Science Tutoring
+and History of Science are commented out of it (Math is also commented out of the menu).
+`Piano-Covers-Tutorials.html` is only a redirect to `Musical-Covers` and has no menu.
 
 ## The invariant
 
