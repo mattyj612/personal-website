@@ -115,8 +115,13 @@
       show.appendChild(next);
     }
 
-    load(0);
-    load(1);
+    // data-random-start: open on a different photo each visit.
+    if (show.hasAttribute('data-random-start')) {
+      move(Math.floor(Math.random() * count), false);
+    } else {
+      load(0);
+      load(1);
+    }
     restart();
   }
 
