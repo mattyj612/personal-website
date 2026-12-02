@@ -416,9 +416,15 @@ iframe[width="100%"] { width: 100% !important; }
 /* Links: a slightly deeper shade of the same periwinkle, so link text (and
  * the long italic book lists) reads comfortably; underline on hover. */
 :root { --link: rgb(76, 112, 235); }
-.bodycopy a:hover { border-bottom-width: 1px; border-bottom-color: currentColor; }
+/* A real text underline sits just under the letters; a bottom border would
+ * sit under the font's full line box, well below the text. */
+.bodycopy a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
 .bodycopy a.image-link:hover,
-.bodycopy a.gallery_card_link:hover { border-bottom-width: 0; }
+.bodycopy a.gallery_card_link:hover { text-decoration: none; }
 
 /* Captions: darker grey so they stay legible at their small size. */
 small, .bodycopy small a { color: rgba(0, 0, 0, 0.5); }
