@@ -254,7 +254,6 @@ iframe[width="100%"] { width: 100% !important; }
 .slideshow-track {
   display: flex;
   height: 100%;
-  will-change: transform;
 }
 .slideshow .slide {
   flex: 0 0 100%;
