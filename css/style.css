@@ -309,7 +309,7 @@ iframe[width="100%"] { width: 100% !important; }
   display: block;
   box-sizing: border-box;
   width: 25%;   /* four per row */
-  padding: 2rem;
+  padding: 1.25rem 2rem; /* a little less space between rows than across */
   text-decoration: none;
 }
 .thumb_image {
