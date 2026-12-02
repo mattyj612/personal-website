@@ -59,26 +59,47 @@
     }
     window.addEventListener('resize', function () { move(index, false); });
 
+    // Slide `count` is the copy of the first photo. Whenever we're on it,
+    // jump back to the real first photo without animating. Doing this before
+    // every move (not only when an animation ends) means the position can
+    // never run past the copy into empty space, even if clicks come faster
+    // than the animation or the browser skips the animation-end event
+    // (background tabs, reduced motion).
+    function settle() {
+      if (index >= count) {
+        move(0, false);
+        track.getBoundingClientRect(); // apply the jump before animating again
+      }
+    }
+
     function go(step) {
+      settle();
       var target = index + step;
       if (target < 0) {           // jump to the copy, then slide back to the last photo
         move(count, false);
         track.getBoundingClientRect();
         target = count - 1;
       }
-      move(target, true);
+      move(Math.min(target, count), true);
     }
 
-    track.addEventListener('transitionend', function () {
-      if (index === count) move(0, false);
-    });
+    track.addEventListener('transitionend', settle);
 
     function restart() {
       clearInterval(timer);
-      if (!reduceMotion) timer = setInterval(function () { go(1); }, delay);
+      timer = null;
+      if (!reduceMotion && !document.hidden && !hovering) {
+        timer = setInterval(function () { go(1); }, delay);
+      }
     }
-    show.addEventListener('mouseenter', function () { clearInterval(timer); });
-    show.addEventListener('mouseleave', restart);
+    var hovering = false;
+    show.addEventListener('mouseenter', function () { hovering = true; clearInterval(timer); });
+    show.addEventListener('mouseleave', function () { hovering = false; restart(); });
+    // Pause while the tab is in the background, and tidy up on return.
+    document.addEventListener('visibilitychange', function () {
+      settle();
+      restart();
+    });
 
     track.addEventListener('click', function (e) {
       if (e.target.closest('a')) return;
