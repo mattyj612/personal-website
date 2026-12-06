@@ -82,7 +82,7 @@ body {
   font-size: 2.3rem;
   font-weight: 400;
   font-style: normal;
-  line-height: 1.4; /* was 1.2 (Cargo's); a little more air between lines */
+  line-height: 1.35; /* was 1.2 (Cargo's); a little more air between lines */
   color: rgba(0, 0, 0, 0.8);
 }
 
@@ -147,7 +147,7 @@ sub { top: 0.3em; }
 sup { top: -0.4em; }
 
 ul, ol { margin: 0; padding: 0 0 0 2em; }
-.bodycopy li + li { margin-top: 0.6em; } /* space between list items */
+.bodycopy li + li { margin-top: 0.3em; } /* space between list items */
 blockquote { margin: 0; padding: 0 0 0 2em; }
 
 hr {
