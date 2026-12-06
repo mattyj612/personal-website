@@ -11,9 +11,23 @@
 (function () {
   document.querySelectorAll('[data-strip]').forEach(function (root) {
     var track = root.querySelector('.filmstrip-track');
-    var imgs = track.querySelectorAll('img');
     var count = +root.getAttribute('data-count');
-    if (!count || imgs.length < count * 3) return;
+    if (!count || track.querySelectorAll('img').length < count * 3) return;
+
+    // data-shuffle: a fresh order on every visit, the same in all three copies
+    if (root.hasAttribute('data-shuffle')) {
+      var all = Array.prototype.slice.call(track.querySelectorAll('img'));
+      var order = [];
+      for (var o = 0; o < count; o++) order.push(o);
+      for (var r = count - 1; r > 0; r--) {
+        var j = Math.floor(Math.random() * (r + 1));
+        var tmp = order[r]; order[r] = order[j]; order[j] = tmp;
+      }
+      for (var c = 0; c < 3; c++) {
+        order.forEach(function (k) { track.appendChild(all[c * count + k]); });
+      }
+    }
+    var imgs = track.querySelectorAll('img');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var BASE = reduce ? 0 : 55; // drift, px per second
     var WHEEL_TAU = 140;        // ms: how closely the strip follows a mouse wheel or trackpad
