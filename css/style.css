@@ -513,3 +513,7 @@ body { overflow-x: clip; }
   user-select: none;
   -webkit-user-drag: none;
 }
+
+/* TikTok embeds, side by side where there is room */
+.tiktok-pair { display: flex; flex-wrap: wrap; gap: 16px; }
+.tiktok-embed { max-width: 100%; border: 0; }
