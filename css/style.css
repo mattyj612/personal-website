@@ -348,7 +348,12 @@ iframe[width="100%"] { width: 100% !important; }
  * the transparent overlay behind the panel are labels for it.
  */
 .site-menu-toggle {
-  position: absolute;
+  /* fixed, not absolute: clicking the button focuses this checkbox, and an
+     absolute one sits at the top of the page, so the browser scrolled up to it */
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: 0;
   opacity: 0;
   pointer-events: none;
 }
