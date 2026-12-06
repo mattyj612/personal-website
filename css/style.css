@@ -479,3 +479,37 @@ h1, h2 { text-wrap: balance; }
   .bodycopy img.content-img { min-width: 80%; }
   .gallery.freeform .gallery_card:only-child { min-width: 70%; }
 }
+
+/* ---- Filmstrip ----------------------------------------------------------
+ * In the style of thegreatconversation.ca: a row of photos, each at its own
+ * shape, runs the full width of the window and drifts slowly sideways
+ * (js/filmstrip.js). It breaks out of the text column to reach both edges.
+ */
+body { overflow-x: clip; }
+.filmstrip {
+  --sh: clamp(220px, 30vw, 440px);
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: 0.5em;
+}
+.filmstrip-track {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  outline: none;
+}
+.filmstrip-track::-webkit-scrollbar { display: none; }
+.filmstrip-track.dragging { cursor: grabbing; }
+.filmstrip-track img {
+  flex: none;
+  height: var(--sh);
+  width: auto;
+  display: block;
+  background: rgb(225, 232, 240);
+  user-select: none;
+  -webkit-user-drag: none;
+}
