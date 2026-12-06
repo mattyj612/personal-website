@@ -504,7 +504,7 @@ body { overflow-x: clip; }
 }
 .filmstrip-track::-webkit-scrollbar { display: none; }
 .filmstrip-track.dragging { cursor: grabbing; }
-.filmstrip-track img {
+.filmstrip-track img, .filmstrip-track video {
   flex: none;
   height: var(--sh);
   width: auto;
@@ -528,3 +528,5 @@ body { overflow-x: clip; }
 .embed-small { flex: none; overflow: hidden; }
 .embed-small iframe { display: block; max-width: none; transform: scale(var(--s, 0.6)); transform-origin: 0 0; }
 .embed-center { margin: 0 auto; }
+/* A quoted post, set off from the page's own text */
+blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; border-left: 3px solid rgb(225, 232, 240); font-style: italic; }

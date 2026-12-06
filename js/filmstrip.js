@@ -5,18 +5,18 @@
  * extra speed fades away until the strip is back at its normal pace.
  *
  * Markup: <div class="filmstrip" data-strip data-count="N"><div class="filmstrip-track">
- * then the N photos three times over (the first and last copies aria-hidden), so
+ * then the N photos (or looping videos) three times over (the first and last copies aria-hidden), so
  * there is always another copy on either side to loop into.
  */
 (function () {
   document.querySelectorAll('[data-strip]').forEach(function (root) {
     var track = root.querySelector('.filmstrip-track');
     var count = +root.getAttribute('data-count');
-    if (!count || track.querySelectorAll('img').length < count * 3) return;
+    if (!count || track.querySelectorAll('img, video').length < count * 3) return;
 
     // data-shuffle: a fresh order on every visit, the same in all three copies
     if (root.hasAttribute('data-shuffle')) {
-      var all = Array.prototype.slice.call(track.querySelectorAll('img'));
+      var all = Array.prototype.slice.call(track.querySelectorAll('img, video'));
       var order = [];
       for (var o = 0; o < count; o++) order.push(o);
       for (var r = count - 1; r > 0; r--) {
@@ -27,7 +27,7 @@
         order.forEach(function (k) { track.appendChild(all[c * count + k]); });
       }
     }
-    var imgs = track.querySelectorAll('img');
+    var imgs = track.querySelectorAll('img, video');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var BASE = reduce ? 0 : 55; // drift, px per second
     var WHEEL_TAU = 140;        // ms: how closely the strip follows a mouse wheel or trackpad
