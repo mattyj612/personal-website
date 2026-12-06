@@ -340,6 +340,7 @@ iframe[width="100%"] { width: 100% !important; }
 .footer { width: 40%; }
 .footer .content_padding { padding: 4rem 10rem; }
 .footer .bodycopy { font-size: 6.7rem; }
+.footer .gallery img { width: 80%; margin: 0 auto; } /* icons at 80% of their original size */
 
 /* ---- Site menu ----------------------------------------------------------
  * A CSS-only toggle: the hidden checkbox opens the panel, and the button and
