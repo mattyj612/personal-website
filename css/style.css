@@ -605,6 +605,12 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
 }
 .fig a.zoom { display: block; cursor: zoom-in; }
 
+/* A sentence with the video it introduces beside it: text in five
+ * twelfths, video in seven, the video's top level with the capitals */
+.fig-row { clear: both; display: flex; gap: var(--g); align-items: flex-start; margin: 0 0 var(--line); }
+.fig-row > p { flex: 5 1 0; min-width: 0; margin: 0; }
+.fig-row > .fig { flex: 7 1 0; min-width: 0; margin-top: var(--cap); }
+
 /* Fixed-size embeds scaled to their figure (js/article.js) */
 .embed-fit { position: relative; overflow: hidden; width: 100%; }
 .embed-fit iframe { position: absolute; top: 0; left: 0; max-width: none; border: 0; transform-origin: 0 0; }
@@ -630,6 +636,8 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
   .fig-group { display: flex; flex-direction: column; }
   .fig-group > .fig { order: 1; } /* after its paragraph */
   .fig-videos, .fig-docs { flex-direction: column; gap: var(--line); }
+  .fig-row { flex-direction: column; gap: var(--line); }
+  .fig-row > .fig { width: 100%; margin-top: 0; }
   .fig-docs > * { flex: none; width: 100%; }
   .fig-reel { width: 100%; }
 }
