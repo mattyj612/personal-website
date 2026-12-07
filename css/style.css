@@ -587,12 +587,12 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
 .fig-5 { width: calc((100% + var(--g)) * 5 / 12 - var(--g)); }
 .fig-4 { width: calc((100% + var(--g)) / 3 - var(--g)); }
 /* A second figure stacked under the first, one gutter below it */
-.fig-stack { margin-top: calc(var(--g) - 0.9em); }
 .fig-full { clear: both; margin: 0 0 var(--line); }
-/* Tweet and email on one line, the email larger (340 : 460, as before) */
-.fig-docs { display: flex; gap: 0.6em; align-items: center; }
-.fig-docs > :first-child { flex: 340 1 0; min-width: 0; }
-.fig-docs > :last-child { flex: 460 1 0; min-width: 0; }
+/* The tweet and the email, each centered on its own line after the
+ * sentence it goes with; the email a little larger so it can be read */
+.fig-doc { margin-left: auto; margin-right: auto; }
+.fig-tweet { width: calc((100% + var(--g)) * 7 / 12 - var(--g)); }
+.fig-email { width: calc((100% + var(--g)) * 8 / 12 - var(--g)); }
 /* The Free Press reel, centered on its own line */
 .fig-reel { width: calc((100% + var(--g)) * 5 / 12 - var(--g)); margin: 0 auto var(--line); }
 
@@ -616,8 +616,8 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
 .embed-fit iframe { position: absolute; top: 0; left: 0; max-width: none; border: 0; transform-origin: 0 0; }
 
 /* Two of a kind side by side, closer together than the gutter */
-.fig-tiktoks, .fig-videos { display: flex; gap: 0.5em; align-items: flex-start; }
-.fig-tiktoks > *, .fig-videos > * { flex: 1 1 0; min-width: 0; }
+.fig-tiktoks { display: flex; gap: 0.5em; align-items: flex-start; }
+.fig-tiktoks > * { flex: 1 1 0; min-width: 0; }
 .fig .yt-embed { width: 100%; max-width: none; }
 
 .article .filmstrip { clear: both; margin: 0.25em 0 var(--line) calc(50% - 50vw); }
@@ -632,13 +632,11 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
 }
 @container article (max-width: 20em) {
   .fig-left, .fig-right, .fig-tiktoks { float: none; width: auto; margin: 0 0 var(--line); }
-  .fig-stack { margin-top: 0; }
   .fig-group { display: flex; flex-direction: column; }
   .fig-group > .fig { order: 1; } /* after its paragraph */
-  .fig-videos, .fig-docs { flex-direction: column; gap: var(--line); }
   .fig-row { flex-direction: column; gap: var(--line); }
   .fig-row > .fig { width: 100%; margin-top: 0; }
-  .fig-docs > * { flex: none; width: 100%; }
+  .fig-doc { width: 100%; }
   .fig-reel { width: 100%; }
 }
 
