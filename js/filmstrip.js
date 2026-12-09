@@ -6,12 +6,30 @@
  *
  * Markup: <div class="filmstrip" data-strip data-count="N"><div class="filmstrip-track">
  * then the N photos (or looping videos) three times over (the first and last copies aria-hidden), so
- * there is always another copy on either side to loop into.
+ * there is always another copy on either side to loop into. Each photo's address goes in
+ * data-src, not src (see below).
  */
 (function () {
   document.querySelectorAll('[data-strip]').forEach(function (root) {
     var track = root.querySelector('.filmstrip-track');
     var count = +root.getAttribute('data-count');
+
+    // Photos are written as data-src and only fetched once the strip comes within
+    // about a screen of view. Browsers ignore loading="lazy" inside a sideways
+    // scroller, so on a phone every strip on the page used to download at once.
+    var waiting = track.querySelectorAll('[data-src]');
+    if (waiting.length) {
+      var reveal = function () {
+        waiting.forEach(function (el) { el.src = el.getAttribute('data-src'); el.removeAttribute('data-src'); });
+      };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries, io) {
+          if (entries[0].isIntersecting) { reveal(); io.disconnect(); }
+        }, { rootMargin: '100% 0px' }).observe(root);
+      } else {
+        reveal();
+      }
+    }
     if (!count || track.querySelectorAll('img, video').length < count * 3) return;
 
     // data-shuffle: a fresh order on every visit, the same in all three copies

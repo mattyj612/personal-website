@@ -165,6 +165,10 @@ iframe { max-width: 100%; }
 /* Cargo stretches embeds marked width="100%" (the Spotify players) to the
  * full column, overriding the fixed width in their inline style. */
 iframe[width="100%"] { width: 100% !important; }
+/* YouTube embeds keep their 16:9 shape when a phone narrows them, instead of
+ * keeping their 315px height and showing black bars above and below. (Most
+ * carry an inline height from the Cargo site, hence !important.) */
+iframe[src*="youtube.com/embed"] { height: auto !important; aspect-ratio: 16 / 9; }
 
 /* ---- Cargo layout grid --------------------------------------------------
  * Page content uses Cargo's grid attributes verbatim: a row's gutter is a
@@ -343,6 +347,10 @@ iframe[width="100%"] { width: 100% !important; }
 .footer .bodycopy { font-size: 6.7rem; }
 /* Icons and the gaps between them at 80% of their original size */
 .footer .gallery { --pad: 0.4rem !important; width: calc(80% + 2 * var(--pad)); margin: calc(-1 * var(--pad)) auto; }
+/* On a phone the icons are about 41px; an invisible margin around each link
+ * makes it a 44px+ target for a finger without changing how it looks. */
+.footer .gallery_card_link { display: block; position: relative; }
+.footer .gallery_card_link::after { content: ""; position: absolute; inset: -0.25rem; }
 
 /* ---- Site menu ----------------------------------------------------------
  * A CSS-only toggle: the hidden checkbox opens the panel, and the button and
@@ -488,6 +496,12 @@ h1, h2 { text-wrap: balance; }
   /* Loose photos sized for a wide desktop column get too small on a phone. */
   .bodycopy img.content-img { min-width: 80%; }
   .gallery.freeform .gallery_card:only-child { min-width: 70%; }
+  /* Wide pictures with small text in them (the Maxwell quote) fill the column. */
+  .gallery.freeform .gallery_card.phone-full { width: 100% !important; }
+
+  /* The menu button stays put while the page scrolls; a patch of the page's
+   * own colour behind it keeps text from showing through its lines. */
+  .site-menu-button { background: rgb(245, 250, 255); border-radius: 8px; }
 }
 
 /* ---- Filmstrip ----------------------------------------------------------
