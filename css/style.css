@@ -453,7 +453,7 @@ h1, h2 { text-wrap: balance; }
 /* ---- Phones -------------------------------------------------------------
  * Cargo's mobile layout (measured on the live site): every section goes
  * full width with tighter padding, grid columns stack, and the homepage
- * thumbnails become four per row. (On the live site the homepage slideshow
+ * thumbnails become three per row. (On the live site the homepage slideshow
  * collapses to nothing on phones; here it keeps working.)
  */
 @media (max-width: 767px) {
@@ -465,8 +465,10 @@ h1, h2 { text-wrap: balance; }
 
   [grid-responsive] [grid-col] { width: 100%; flex: 0 0 auto; }
 
+  /* Three per row (not Cargo's four): at four, a word like "Conversation"
+   * is wider than its column and runs into the next one. */
   .thumbnails { margin: -3.25rem; padding: 1.625rem; }
-  .thumbnail { width: 25%; padding: 1.625rem; }
+  .thumbnail { width: 33.333%; padding: 1.625rem; }
 
   .site-menu-button {
     top: 1.7rem;
