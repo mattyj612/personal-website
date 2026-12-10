@@ -71,3 +71,25 @@
     if (e.key === 'Escape') close();
   });
 })();
+
+/*
+ * 3. Video pickers: <div data-picker> holds links with data-yt="video id" and
+ *    one YouTube player. Choosing a link plays its video in the player and
+ *    marks that link aria-current. Without JavaScript the links open YouTube.
+ */
+(function () {
+  document.querySelectorAll('[data-picker]').forEach(function (root) {
+    var frame = root.querySelector('iframe');
+    var links = root.querySelectorAll('a[data-yt]');
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        if (a.hasAttribute('aria-current')) return;
+        links.forEach(function (b) { b.removeAttribute('aria-current'); });
+        a.setAttribute('aria-current', 'true');
+        frame.src = 'https://www.youtube.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1';
+      });
+    });
+  });
+})();

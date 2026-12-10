@@ -701,19 +701,21 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
 .article * + h1 { padding-top: calc(var(--line) * 0.75); }
 .article .filmstrip + .caption { margin-top: calc(0.4em - var(--line)); text-align: center; }
 .article blockquote.lyrics { margin-bottom: var(--line); }
-.fig-trio, .fig-three { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); margin: 0 0 var(--line); }
-.fig-trio { row-gap: 0.5em; }
-.fig-trio > p { grid-row: 1; align-self: end; margin: 0; }
-.fig-trio > .fig { grid-row: 2; }
-.fig-trio > :nth-child(-n+2) { grid-column: 1; }
-.fig-trio > :nth-child(n+3):nth-child(-n+4) { grid-column: 2; }
-.fig-trio > :nth-child(n+5) { grid-column: 3; }
+.fig-three { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); margin: 0 0 var(--line); }
 .fig-igpair { width: calc((100% + var(--g)) * 8 / 12 - var(--g)); margin: 0 auto var(--line); }
 @container article (max-width: 27em) {
-  .fig-trio, .fig-three { display: flex; flex-direction: column; }
-  .fig-trio > p { margin: 0 0 0.5em; align-self: auto; }
+  .fig-three { display: flex; flex-direction: column; }
   .fig-igpair { width: 100%; }
-  .fig-trio > .fig, .fig-three > .fig { margin: 0 0 var(--line); }
+  .fig-three > .fig { margin: 0 0 var(--line); }
 }
 .article .nw { white-space: nowrap; }  /* a hyphenated word kept on one line */
-.fig-trio > p { text-wrap: balance; }
+
+/* A short list of sentences beside one video: choosing a sentence plays its
+ * video in the player (js/article.js). The one playing is in full colour
+ * with a line beside it; the others are lighter. */
+.fig-row > .picker-list { flex: 5 1 0; min-width: 0; }
+.picker-list p { margin: 0 0 0.55em; }
+.picker-list p:last-child { margin-bottom: 0; }
+.bodycopy .picker-list a { display: block; padding: 0 0 0 0.6em; border-left: 2px solid transparent; color: rgba(0, 0, 0, 0.42); transition: color 0.15s, border-color 0.15s; }
+.bodycopy .picker-list a:hover { color: rgba(0, 0, 0, 0.8); text-decoration: none; }
+.bodycopy .picker-list a[aria-current] { color: rgba(0, 0, 0, 0.8); border-left-color: var(--link); }
