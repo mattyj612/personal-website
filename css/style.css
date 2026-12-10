@@ -691,3 +691,29 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
   box-shadow: 0 0 0 1px rgba(30, 50, 90, 0.07), 0 20px 60px -10px rgba(30, 50, 90, 0.25);
 }
 @media (prefers-reduced-motion: reduce) { .zoom-box { transition: none; } }
+
+/* ---- Covers page additions to .article ----------------------------------
+ * Section headings, a caption under a filmstrip, a quoted lyric, three
+ * videos in a row (each with its sentence just above it, the videos level),
+ * and two Instagram videos side by side.
+ */
+.article h1 { clear: both; padding-top: 0; margin: 0 0 calc(var(--line) * 0.6); }
+.article * + h1 { padding-top: calc(var(--line) * 0.75); }
+.article .filmstrip + .caption { margin-top: calc(0.4em - var(--line)); text-align: center; }
+.article blockquote.lyrics { margin-bottom: var(--line); }
+.fig-trio, .fig-three { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); margin: 0 0 var(--line); }
+.fig-trio { row-gap: 0.5em; }
+.fig-trio > p { grid-row: 1; align-self: end; margin: 0; }
+.fig-trio > .fig { grid-row: 2; }
+.fig-trio > :nth-child(-n+2) { grid-column: 1; }
+.fig-trio > :nth-child(n+3):nth-child(-n+4) { grid-column: 2; }
+.fig-trio > :nth-child(n+5) { grid-column: 3; }
+.fig-igpair { width: calc((100% + var(--g)) * 8 / 12 - var(--g)); margin: 0 auto var(--line); }
+@container article (max-width: 27em) {
+  .fig-trio, .fig-three { display: flex; flex-direction: column; }
+  .fig-trio > p { margin: 0 0 0.5em; align-self: auto; }
+  .fig-igpair { width: 100%; }
+  .fig-trio > .fig, .fig-three > .fig { margin: 0 0 var(--line); }
+}
+.article .nw { white-space: nowrap; }  /* a hyphenated word kept on one line */
+.fig-trio > p { text-wrap: balance; }
