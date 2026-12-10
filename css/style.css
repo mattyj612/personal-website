@@ -705,4 +705,3 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
   .fig-igpair { width: 100%; }
 }
 .article .nw { white-space: nowrap; }  /* a hyphenated word kept on one line */
-.article p.balance { text-wrap: balance; }  /* even line lengths, no lone last word */
