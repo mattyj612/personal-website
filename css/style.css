@@ -573,7 +573,7 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
  *
  * The layout follows the width of the column measured in letters, not the
  * window, using container queries:
- * The column is capped at 30em (about 72 characters a line).
+ * The column is the same width as every other page.
  *   wider than 27em  (about 65 characters a line; most laptops): as above
  *   20–27em          (smaller laptops, tablets): figures narrower, TikToks centered
  *   under 20em       (phones, tall narrow windows): nothing floats; every
@@ -584,8 +584,7 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
   --cap: 0.16em;          /* line-box top to capital height */
   --line: 1.35em;         /* one line of text, the space between paragraphs */
   container: article / inline-size;
-  max-width: 30em;        /* about 72 characters a line at most, however wide the window */
-  margin: 0 auto;
+  margin: 0 auto;         /* same column width as every other page */
   text-align: left;
   overflow-wrap: normal;  /* a squeezed line drops below a picture rather than splitting a word */
 }
