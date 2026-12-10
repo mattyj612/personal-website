@@ -693,20 +693,16 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
 @media (prefers-reduced-motion: reduce) { .zoom-box { transition: none; } }
 
 /* ---- Covers page additions to .article ----------------------------------
- * Section headings, a caption under a filmstrip, a quoted lyric, three
- * videos in a row (each with its sentence just above it, the videos level),
- * and two Instagram videos side by side.
+ * Section headings, a caption under a filmstrip, a quoted lyric, and two
+ * Instagram videos side by side.
  */
 .article h1 { clear: both; padding-top: 0; margin: 0 0 calc(var(--line) * 0.6); }
 .article * + h1 { padding-top: calc(var(--line) * 0.75); }
 .article .filmstrip + .caption { margin-top: calc(0.4em - var(--line)); text-align: center; }
 .article blockquote.lyrics { margin-bottom: var(--line); }
-.fig-three { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); margin: 0 0 var(--line); }
 .fig-igpair { width: calc((100% + var(--g)) * 8 / 12 - var(--g)); margin: 0 auto var(--line); }
 @container article (max-width: 27em) {
-  .fig-three { display: flex; flex-direction: column; }
   .fig-igpair { width: 100%; }
-  .fig-three > .fig { margin: 0 0 var(--line); }
 }
 .article .nw { white-space: nowrap; }  /* a hyphenated word kept on one line */
 
