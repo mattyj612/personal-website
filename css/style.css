@@ -705,13 +705,4 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
   .fig-igpair { width: 100%; }
 }
 .article .nw { white-space: nowrap; }  /* a hyphenated word kept on one line */
-
-/* A short list of sentences beside one video: choosing a sentence plays its
- * video in the player (js/article.js). The one playing is in full colour
- * with a line beside it; the others are lighter. */
-.fig-row > .picker-list { flex: 5 1 0; min-width: 0; }
-.picker-list p { margin: 0 0 0.55em; }
-.picker-list p:last-child { margin-bottom: 0; }
-.bodycopy .picker-list a { display: block; padding: 0 0 0 0.6em; border-left: 2px solid transparent; color: rgba(0, 0, 0, 0.42); transition: color 0.15s, border-color 0.15s; }
-.bodycopy .picker-list a:hover { color: rgba(0, 0, 0, 0.8); text-decoration: none; }
-.bodycopy .picker-list a[aria-current] { color: rgba(0, 0, 0, 0.8); border-left-color: var(--link); }
+.article p.balance { text-wrap: balance; }  /* even line lengths, no lone last word */
