@@ -749,3 +749,40 @@ html.lightbox-open { overflow: hidden; }
 @keyframes lightbox-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lightbox { animation: none; } }
 .strip-caption { text-wrap: balance; }
+
+/* ---- Podcast links (University Teaching) ----
+ * Two quiet pill-shaped links, each with the service's own small logo. */
+.listen-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 0.47em; /* the same space above the pair as below it */
+}
+.bodycopy a.listen-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.7em 1.3em 0.7em 1em;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.8);
+  font-family: var(--caption);
+  font-size: 1.9rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.bodycopy a.listen-link:hover {
+  text-decoration: none;
+  border-color: rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  transform: translateY(-1px);
+}
+.listen-link svg { flex: none; width: 1.4em; height: 1.4em; }
+/* On a phone the two stack; give them one shared width, centred. */
+@media (max-width: 767px) {
+  .listen-links { display: grid; grid-template-columns: max-content; justify-content: center; }
+  .bodycopy a.listen-link { justify-content: center; }
+}
