@@ -10,7 +10,9 @@
  * data-src, not src (see below).
  *
  * data-lightbox on the strip: clicking a photo shows it large over a darkened page,
- * with an x in the corner. The strip stands still until the x or Esc closes it.
+ * with an x in the corner. The left and right arrow keys (or a swipe on a phone) go
+ * to the previous or next photo. The strip stands still until the x, Esc or a click
+ * on the dark area closes it.
  */
 (function () {
   document.querySelectorAll('[data-strip]').forEach(function (root) {
@@ -180,7 +182,13 @@
 
     if (root.hasAttribute('data-lightbox')) {
       root.classList.add('has-lightbox');
-      var box = null, opener = null;
+      var box = null, opener = null, big = null, at = 0;
+      function show(i) {
+        at = (i % count + count) % count;
+        var src = imgs[count + at];
+        big.src = src.currentSrc || src.getAttribute('src') || src.getAttribute('data-src');
+        big.alt = src.alt;
+      }
       function close() {
         if (!box) return;
         box.remove(); box = null;
@@ -192,6 +200,8 @@
       }
       function onKey(e) {
         if (e.key === 'Escape') { e.preventDefault(); close(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
         else if (e.key === 'Tab') { e.preventDefault(); box.querySelector('button').focus(); }
       }
       track.addEventListener('click', function (e) {
@@ -205,9 +215,17 @@
         box.setAttribute('role', 'dialog');
         box.setAttribute('aria-modal', 'true');
         box.setAttribute('aria-label', 'Enlarged photo');
-        var big = document.createElement('img');
-        big.src = img.currentSrc || img.src;
-        big.alt = img.alt;
+        big = document.createElement('img');
+        show(Array.prototype.indexOf.call(imgs, img));
+        // a click on the dark area (not the photo) closes it, like Esc
+        box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
+        // on a phone, swipe the photo sideways for the previous or next one
+        var sx = 0, sy = 0;
+        box.addEventListener('touchstart', function (ev) { sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; }, { passive: true });
+        box.addEventListener('touchend', function (ev) {
+          var dx = ev.changedTouches[0].clientX - sx, dy = ev.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+        });
         var x = document.createElement('button');
         x.type = 'button';
         x.className = 'lightbox-close';
