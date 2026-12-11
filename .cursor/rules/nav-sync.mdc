@@ -10,7 +10,7 @@ The site menu (`<nav class="site-menu">` plus its hamburger toggle) and the foot
 (social icons) are physically **copied into every HTML page**. There is no single
 source of truth to edit. The homepage thumbnail grid in `index.html` also lists the
 pages: four tiles per row, in its own order, with Wongstein, Press Coverage & CV and
-About Me as a centred final row of three (Musical Covers ends the first row and Bands & Original Music the second, as of Dec 2026). The menu follows the grid order, then Improv. Improv is not in the grid; Math & Science Tutoring
+About Me as a centred final row of three (The Great Conversation ends the first row, Musical Covers starts the second and Bands & Original Music ends it, as of Dec 2026). The menu follows the grid order, then Improv. Improv is not in the grid; Math & Science Tutoring
 and History of Science are commented out of it (Math is also commented out of the menu).
 `Piano-Covers-Tutorials.html` is only a redirect to `Musical-Covers` and has no menu.
 
