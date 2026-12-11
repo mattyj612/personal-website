@@ -8,6 +8,9 @@
  * then the N photos (or looping videos) three times over (the first and last copies aria-hidden), so
  * there is always another copy on either side to loop into. Each photo's address goes in
  * data-src, not src (see below).
+ *
+ * data-lightbox on the strip: clicking a photo shows it large over a darkened page,
+ * with an x in the corner. The strip stands still until the x or Esc closes it.
  */
 (function () {
   document.querySelectorAll('[data-strip]').forEach(function (root) {
@@ -60,6 +63,7 @@
     var holding = false;        // a finger or the mouse button is down on the strip
     var native = false, nativeAt = 0, nativeVel = 0; // the browser is scrolling (touch momentum)
     var visible = false, pageHidden = document.hidden, last = 0, raf = 0;
+    var paused = false;         // a photo from this strip is open large
 
     function measure() {
       var keep = setW ? (pos - setW) / setW : 0;
@@ -98,9 +102,9 @@
         wrap();
         apply();
       }
-      if (visible && !pageHidden) raf = requestAnimationFrame(tick);
+      if (visible && !pageHidden && !paused) raf = requestAnimationFrame(tick);
     }
-    function start() { if (!raf && visible && !pageHidden) { last = 0; raf = requestAnimationFrame(tick); } }
+    function start() { if (!raf && visible && !pageHidden && !paused) { last = 0; raf = requestAnimationFrame(tick); } }
 
     // mouse wheel and trackpad: sideways movement moves the strip, up and down still scrolls the page
     track.addEventListener('wheel', function (e) {
@@ -173,6 +177,51 @@
       if (moved) extra = clamp(v) - BASE;
       wrap(); apply();
     });
+
+    if (root.hasAttribute('data-lightbox')) {
+      root.classList.add('has-lightbox');
+      var box = null, opener = null;
+      function close() {
+        if (!box) return;
+        box.remove(); box = null;
+        document.documentElement.classList.remove('lightbox-open');
+        document.removeEventListener('keydown', onKey, true);
+        paused = false; extra = -BASE; // ease back up to the drift
+        start();
+        if (opener) opener.focus({ preventScroll: true });
+      }
+      function onKey(e) {
+        if (e.key === 'Escape') { e.preventDefault(); close(); }
+        else if (e.key === 'Tab') { e.preventDefault(); box.querySelector('button').focus(); }
+      }
+      track.addEventListener('click', function (e) {
+        var img = e.target.closest('img');
+        if (!img || moved || box) return;
+        paused = true; pending = 0; extra = 0;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        opener = document.activeElement === track ? track : null;
+        box = document.createElement('div');
+        box.className = 'lightbox';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.setAttribute('aria-label', 'Enlarged photo');
+        var big = document.createElement('img');
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'lightbox-close';
+        x.setAttribute('aria-label', 'Close');
+        x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+        x.addEventListener('click', close);
+        box.appendChild(big);
+        box.appendChild(x);
+        document.body.appendChild(box);
+        document.documentElement.classList.add('lightbox-open');
+        document.addEventListener('keydown', onKey, true);
+        x.focus({ preventScroll: true });
+      });
+    }
 
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
