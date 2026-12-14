@@ -711,9 +711,12 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
 
 /* ---- Filmstrip photos shown large (data-lightbox, js/filmstrip.js) ----
  * Clicking a photo in the strip shows it over a darkened page with an x in
- * the top right corner; the x or Esc closes it. */
-.filmstrip.has-lightbox .filmstrip-track img { cursor: zoom-in; }
-.filmstrip.has-lightbox .filmstrip-track.dragging img { cursor: grabbing; }
+ * the top right corner; the x or Esc closes it. A video opens the same way,
+ * playing with sound. */
+.filmstrip.has-lightbox .filmstrip-track img,
+.filmstrip.has-lightbox .filmstrip-track video { cursor: zoom-in; }
+.filmstrip.has-lightbox .filmstrip-track.dragging img,
+.filmstrip.has-lightbox .filmstrip-track.dragging video { cursor: grabbing; }
 html.lightbox-open { overflow: hidden; }
 .lightbox {
   position: fixed;
@@ -726,7 +729,7 @@ html.lightbox-open { overflow: hidden; }
   background: rgba(10, 12, 16, 0.92);
   animation: lightbox-in 0.2s ease-out;
 }
-.lightbox img {
+.lightbox img, .lightbox video {
   display: block;
   max-width: 100%;
   max-height: 100%;

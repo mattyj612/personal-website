@@ -12,7 +12,9 @@
  * data-lightbox on the strip: clicking a photo shows it large over a darkened page,
  * with an x in the corner. The left and right arrow keys (or a swipe on a phone) go
  * to the previous or next photo. The strip stands still until the x, Esc or a click
- * on the dark area closes it.
+ * on the dark area closes it. A looping video opens large too, playing with sound and
+ * with the usual video controls; data-full on the video names a larger copy with
+ * sound to play there (the one in the strip is small and silent).
  */
 (function () {
   document.querySelectorAll('[data-strip]').forEach(function (root) {
@@ -183,15 +185,36 @@
     if (root.hasAttribute('data-lightbox')) {
       root.classList.add('has-lightbox');
       var box = null, opener = null, big = null, at = 0;
+      function play(v) {
+        // the click counts as permission to play with sound; if the browser still
+        // refuses, play it silently and leave the controls to turn the sound on
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { v.muted = true; v.play(); });
+      }
       function show(i) {
         at = (i % count + count) % count;
         var src = imgs[count + at];
-        big.src = src.currentSrc || src.getAttribute('src') || src.getAttribute('data-src');
-        big.alt = src.alt;
+        var isVideo = src.tagName === 'VIDEO';
+        var el = document.createElement(isVideo ? 'video' : 'img');
+        var url = src.currentSrc || src.getAttribute('src') || src.getAttribute('data-src');
+        if (isVideo) {
+          el.src = src.getAttribute('data-full') || url;
+          el.controls = true; el.loop = true; el.playsInline = true;
+          el.setAttribute('aria-label', src.getAttribute('aria-label') || '');
+        } else {
+          el.src = url;
+          el.alt = src.alt;
+        }
+        box.setAttribute('aria-label', isVideo ? 'Enlarged video' : 'Enlarged photo');
+        if (big) { if (big.pause) big.pause(); big.replaceWith(el); }
+        else box.insertBefore(el, box.firstChild);
+        big = el;
+        if (isVideo && box.isConnected) play(el);
       }
       function close() {
         if (!box) return;
-        box.remove(); box = null;
+        if (big && big.pause) big.pause();
+        box.remove(); box = null; big = null;
         document.documentElement.classList.remove('lightbox-open');
         document.removeEventListener('keydown', onKey, true);
         paused = false; extra = -BASE; // ease back up to the drift
@@ -203,9 +226,13 @@
         else if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
         else if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
         else if (e.key === 'Tab') { e.preventDefault(); box.querySelector('button').focus(); }
+        else if (e.key === ' ' && big && big.tagName === 'VIDEO') {
+          e.preventDefault();
+          if (big.paused) play(big); else big.pause();
+        }
       }
       track.addEventListener('click', function (e) {
-        var img = e.target.closest('img');
+        var img = e.target.closest('img, video');
         if (!img || moved || box) return;
         paused = true; pending = 0; extra = 0;
         if (raf) { cancelAnimationFrame(raf); raf = 0; }
@@ -214,8 +241,7 @@
         box.className = 'lightbox';
         box.setAttribute('role', 'dialog');
         box.setAttribute('aria-modal', 'true');
-        box.setAttribute('aria-label', 'Enlarged photo');
-        big = document.createElement('img');
+        big = null;
         show(Array.prototype.indexOf.call(imgs, img));
         // a click on the dark area (not the photo) closes it, like Esc
         box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
@@ -232,9 +258,9 @@
         x.setAttribute('aria-label', 'Close');
         x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
         x.addEventListener('click', close);
-        box.appendChild(big);
         box.appendChild(x);
         document.body.appendChild(box);
+        if (big.tagName === 'VIDEO') play(big);
         document.documentElement.classList.add('lightbox-open');
         document.addEventListener('keydown', onKey, true);
         x.focus({ preventScroll: true });
