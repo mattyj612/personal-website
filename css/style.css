@@ -11,7 +11,7 @@
  * Served by Adobe Fonts (web project lyg2whe), linked in each page's <head>.
  * They replace the Cargo-licensed typefaces on the original site:
  *   Williams Caslon Text      -> Adobe Caslon Pro (body text, headings)
- *   Social Condensed Variable -> DIN 2014 Narrow  (h1 subheads)
+ *   Social Condensed Variable -> DIN 2014 Narrow  (section headings)
  *   Interstate                -> DIN 2014         (small captions)
  */
 :root {
@@ -74,7 +74,7 @@ body {
  * line containing them a pixel or two taller. Zero-height inline boxes keep
  * line spacing set by the paragraph alone, as on the live site. */
 .bodycopy i, .bodycopy em, .bodycopy b, .bodycopy strong { line-height: 0; }
-.bodycopy h1, .bodycopy font[face*="Bureau Grot"],
+.bodycopy h2, .bodycopy font[face*="Bureau Grot"],
 .bodycopy small { font-size-adjust: 0.541; }
 /* Inherited from the caption, the 0.541 drew DIN 2014 Italic at about 72%
  * of the roman's size; set on the italic itself, it matches the roman. */
@@ -99,7 +99,7 @@ a:active { opacity: 0.7; }
 .bodycopy a.image-link,
 .bodycopy a.gallery_card_link { border-bottom: 0; padding-bottom: 0; }
 
-h1 {
+h2 {
   font-family: var(--condensed);
   font-style: normal;
   font-weight: 400;
@@ -109,9 +109,9 @@ h1 {
   line-height: 0.9;
   color: #000;
 }
-h1 a { color: #000; }
+h2 a { color: #000; }
 
-h2 {
+h1 {
   font-family: var(--serif);
   font-style: normal;
   font-weight: 400;
@@ -121,12 +121,12 @@ h2 {
   font-size: 6rem;
   line-height: 1.2;
 }
-h2 a { color: rgba(0, 0, 0, 0.85); }
+h1 a { color: rgba(0, 0, 0, 0.85); }
 /* Adobe Caslon sits higher in its line box than Williams Caslon; nudge page
  * titles down to where Cargo draws them, without moving anything else. */
-.bodycopy h2 { position: relative; top: 0.14em; }
-.page-home h2 { line-height: 1; }
-.page-university-teaching h2 { font-size: 5.8rem; }
+.bodycopy h1 { position: relative; top: 0.14em; }
+.page-home h1 { line-height: 1; }
+.page-university-teaching h1 { font-size: 5.8rem; }
 
 small {
   display: inline-block;
@@ -450,11 +450,11 @@ small, .bodycopy small a { color: rgba(0, 0, 0, 0.5); }
 
 /* Section subheads get a little more room above than below, so each one
  * reads as the start of its section rather than floating between two. */
-.bodycopy h1 { padding-top: 0.5em; }
+.bodycopy h2 { padding-top: 0.5em; }
 
 /* Even out ragged headings ("Press Coverage & Academic / CV") and avoid
  * one-word last lines in paragraphs, where browsers support it. */
-h1, h2 { text-wrap: balance; }
+h2, h1 { text-wrap: balance; }
 .bodycopy { text-wrap: pretty; }
 
 /* Social icons: soften from pure black to match the text colour. */
@@ -493,8 +493,8 @@ h1, h2 { text-wrap: balance; }
 
   /* Start page titles just below the menu button so long ones don't run
    * into it. */
-  .bodycopy > h2:first-child,
-  .bodycopy > [grid-row]:first-child > [grid-col]:first-child > h2:first-child { padding-top: 3.4rem; }
+  .bodycopy > h1:first-child,
+  .bodycopy > [grid-row]:first-child > [grid-col]:first-child > h1:first-child { padding-top: 3.4rem; }
 
   /* Loose photos sized for a wide desktop column get too small on a phone. */
   .bodycopy img.content-img { min-width: 80%; }
@@ -699,8 +699,8 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
  * Section headings, a caption under a filmstrip, a quoted lyric, and two
  * Instagram videos side by side.
  */
-.article h1 { clear: both; padding-top: 0; margin: 0 0 calc(var(--line) * 0.6); }
-.article * + h1 { padding-top: calc(var(--line) * 0.75); }
+.article h2 { clear: both; padding-top: 0; margin: 0 0 calc(var(--line) * 0.6); }
+.article * + h2 { padding-top: calc(var(--line) * 0.75); }
 .article .filmstrip + .caption { margin-top: calc(0.4em - var(--line)); text-align: center; }
 .article blockquote.lyrics { margin-bottom: var(--line); }
 .fig-igpair { width: calc((100% + var(--g)) * 8 / 12 - var(--g)); margin: 0 auto var(--line); }
