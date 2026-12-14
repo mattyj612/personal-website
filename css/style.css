@@ -123,7 +123,7 @@ h2 a { color: rgba(0, 0, 0, 0.85); }
  * titles down to where Cargo draws them, without moving anything else. */
 .bodycopy h2 { position: relative; top: 0.14em; }
 .page-home h2 { line-height: 1; }
-.page-university-courses h2 { font-size: 5.8rem; }
+.page-university-teaching h2 { font-size: 5.8rem; }
 
 small {
   display: inline-block;
@@ -136,7 +136,7 @@ small {
 }
 .bodycopy small a { color: rgba(0, 0, 0, 0.3); border-bottom-width: 1px; }
 
-/* "Calculus Textbook" on University Courses uses a <font face> Cargo font */
+/* "Calculus Textbook" on University Teaching uses a <font face> Cargo font */
 font[face*="Bureau Grot"] { font-family: var(--condensed); }
 
 i, em { font-style: italic; }

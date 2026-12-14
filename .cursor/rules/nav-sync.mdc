@@ -29,7 +29,7 @@ to match. Treat the nav/sidebar markup as one logical block that happens to be d
 ## Link format (extensionless)
 
 Page files use the same capitalised slugs as the original Cargo site
-(`Biking.html`, `University-Courses.html`, ...) so old links to matthewjordan.ca
+(`Biking.html`, `University-Teaching.html`, ...) so old links to matthewjordan.ca
 keep working. Internal links are **relative and extensionless** so they work on
 GitHub Pages (which resolves `/Biking` to `Biking.html`; paths are case-sensitive).
 Use `href="Biking"`, not `href="Biking.html"` or `href="biking"`. The Home link is
