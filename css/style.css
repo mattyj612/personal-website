@@ -76,6 +76,9 @@ body {
 .bodycopy i, .bodycopy em, .bodycopy b, .bodycopy strong { line-height: 0; }
 .bodycopy h1, .bodycopy font[face*="Bureau Grot"],
 .bodycopy small { font-size-adjust: 0.541; }
+/* Inherited from the caption, the 0.541 drew DIN 2014 Italic at about 72%
+ * of the roman's size; set on the italic itself, it matches the roman. */
+.bodycopy small i, .bodycopy small em { font-size-adjust: 0.541; }
 
 .bodycopy {
   font-family: var(--serif);
