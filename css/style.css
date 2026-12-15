@@ -559,7 +559,7 @@ body { overflow-x: clip; }
 blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; border-left: 3px solid rgb(225, 232, 240); font-style: italic; }
 /* A looping scroll-through of another site, linking to it */
 .site-preview { display: block; max-width: 800px; margin: 0 auto; }
-.site-preview video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border: 1px solid rgb(225, 232, 240); }
+.site-preview video { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 10; border: 1px solid rgb(225, 232, 240); }
 
 /* ---- Newspaper-style pages (.article) ------------------------------------
  * One flowing column of text. Pictures and videos float left or right and
