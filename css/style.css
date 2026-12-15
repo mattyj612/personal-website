@@ -708,6 +708,10 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
   .fig-igpair { width: 100%; }
 }
 .article .nw { white-space: nowrap; }  /* a hyphenated word kept on one line */
+.fig-75 { width: 75%; margin-left: auto; margin-right: auto; }  /* a smaller video, centered (phones: full width) */
+@container article (max-width: 20em) {
+  .fig-75 { width: 100%; }
+}
 .article .nw-wide { white-space: nowrap; }  /* words kept on one line on laptops only */
 @container article (max-width: 27em) {
   .article .nw-wide { white-space: normal; }
