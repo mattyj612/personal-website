@@ -851,3 +851,33 @@ html.lightbox-open { overflow: hidden; }
 .bodycopy ol.numbered > li { counter-increment: num; position: relative; }
 .bodycopy ol.numbered > li + li { margin-top: 0.9em; }
 .bodycopy ol.numbered > li::before { content: counter(num) "."; position: absolute; left: -1.6em; width: 1.1em; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---- Syllabi (University Teaching) ----
+ * Laptops: a table of week, topic and readings. Phones: one line per week
+ * that opens to show its readings. Each reading is its title, with the
+ * authors and year on a smaller line under it, in the caption colour. */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.syllabus { margin: 1.35em 0; }
+.syllabus .r + .r { margin-top: 0.55em; }
+.syllabus .by { display: block; font-size: 0.8em; line-height: 1.35; color: rgba(0, 0, 0, 0.5); margin-top: 0.1em; }
+.syllabus .n { font-variant-numeric: lining-nums tabular-nums; }
+.syl-table { width: 100%; border-collapse: collapse; }
+.syl-table th { text-align: left; font-weight: bold; padding: 0 1em 0.4em 0; border-bottom: 1px solid rgba(0, 0, 0, 0.3); }
+.syl-table td { vertical-align: top; padding: 0.75em 1em 0.75em 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+.syl-table td:last-child, .syl-table th:last-child { padding-right: 0; }
+.syl-table td.n { width: 1.6em; }
+.syl-table td.t { width: 30%; }
+.syl-fold { display: none; }
+@media (max-width: 40em) {
+  .syl-table { display: none; }
+  .syl-fold { display: block; }
+  .syl-fold details { border-top: 1px solid rgba(0, 0, 0, 0.1); }
+  .syl-fold details:last-child { border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+  .syl-fold summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.6em 1fr auto; column-gap: 0.5em; padding: 0.65em 0; }
+  .syl-fold summary::-webkit-details-marker { display: none; }
+  .syl-fold summary .c { font-size: 0.8em; color: rgba(0, 0, 0, 0.5); align-self: center; white-space: nowrap; }
+  .syl-fold summary .c::after { content: " +"; }
+  .syl-fold details[open] summary .c::after { content: " \2212"; }
+  .syl-fold .rs { padding: 0 0 0.9em 2.1em; }
+}
+.syl-cont tbody tr:first-child td { border-top: 1px solid rgba(0, 0, 0, 0.1); }
