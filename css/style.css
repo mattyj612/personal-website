@@ -821,3 +821,26 @@ html.lightbox-open { overflow: hidden; }
 .fig-islands { max-width: 397px; margin-left: auto; margin-right: auto; }
 .fig-islands figcaption { margin-top: 0.4em; text-align: center; line-height: 1.35; }
 .article ul { margin: 0 0 var(--line); padding-left: var(--g); }
+
+/* ---- Wongstein: insignias and merchandise ----
+ * Insignias: three small pictures in one row, all the same height (each
+ * figure's share of the row is its width-to-height ratio). On phones the
+ * wide third picture gets a row of its own. Click one to enlarge it.
+ * Merchandise: a product grid of squares, one large and six small: five
+ * columns by two rows on laptops, three columns on phones. */
+.insignias { clear: both; display: flex; gap: 0.6em; align-items: flex-start; margin: 0 0 var(--line); }
+.insignias > .fig { min-width: 0; flex-basis: 0; }
+.insignias > .fig:nth-child(1) { flex-grow: 0.915; }  /* 525 x 574 */
+.insignias > .fig:nth-child(2) { flex-grow: 1.676; }  /* 1012 x 604 */
+.insignias > .fig:nth-child(3) { flex-grow: 2.257; }  /* 1600 x 709 */
+.merch-grid { clear: both; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4em; margin: 0 0 var(--line); }
+.merch-grid figure { margin: 0; }
+.merch-grid .merch-hero { grid-column: span 2; grid-row: span 2; }
+.merch-grid a.zoom { display: block; padding: 0; cursor: zoom-in; }
+.merch-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+@container article (max-width: 20em) {
+  .insignias { flex-wrap: wrap; }
+  .insignias > .fig:nth-child(3) { flex-basis: 100%; }
+  .merch-grid { grid-template-columns: repeat(3, 1fr); }
+  .merch-grid .merch-hero { grid-column: span 3; grid-row: auto; }
+}
