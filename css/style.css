@@ -863,17 +863,18 @@ html.lightbox-open { overflow: hidden; }
 .syllabus .n { font-variant-numeric: lining-nums tabular-nums; }
 .syl-table { width: 100%; border-collapse: collapse; }
 .syl-table th { text-align: left; font-weight: bold; padding: 0 1em 0.4em 0; border-bottom: 1px solid rgba(0, 0, 0, 0.3); }
-.syl-table td { vertical-align: top; padding: 0.75em 1em 0.75em 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+/* More padding above than below, so the gap from the rule to the top of the
+ * capitals matches the gap from the last baseline to the next rule. */
+.syl-table td { vertical-align: top; padding: 0.95em 1em 0.55em 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
 .syl-table td:last-child, .syl-table th:last-child { padding-right: 0; }
 .syl-table td.n { width: 1.6em; }
 .syl-table td.x, .syl-table th:first-child { width: 1.4em; padding-right: 0.2em; }
-.syl-table .rc { display: none; color: rgba(0, 0, 0, 0.5); }
+.syl-table .rc { display: none; }
 .syl-table tr.closed .rs { display: none; }
 .syl-table tr.closed .rc { display: block; }
-.syl-table tr.closed td { padding-bottom: 0.75em; }
 /* the arrow: points down when the week is open, right when it is closed */
 .syllabus svg { display: block; width: 1em; height: 1em; fill: none; stroke: rgba(0, 0, 0, 0.55); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
-.syl-tog { display: none; font: inherit; line-height: 0; width: 1.6em; height: 1.6em; margin: -0.1em 0 0 -0.3em; padding: 0.3em; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.syl-tog { display: none; font: inherit; line-height: 0; width: 1.6em; height: 1.6em; margin: -0.33em 0 0 -0.3em; padding: 0.3em; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
 .syl-ready .syl-tog { display: block; }
 .syl-tog:hover, .syl-tog:focus-visible { background: rgba(0, 0, 0, 0.06); }
 .syl-tog:hover svg { stroke: rgba(0, 0, 0, 0.8); }
@@ -886,14 +887,15 @@ html.lightbox-open { overflow: hidden; }
   .syl-fold { display: block; }
   .syl-fold details { border-top: 1px solid rgba(0, 0, 0, 0.1); }
   .syl-fold details:last-child { border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
-  .syl-fold summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.1em 1.4em 1fr auto; column-gap: 0.4em; padding: 0.65em 0; }
+  .syl-fold summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.1em 1.4em 1fr auto; column-gap: 0.4em; padding: 0.86em 0 0.44em; }
   .syl-fold summary::-webkit-details-marker { display: none; }
-  .syl-fold summary .c { font-size: 0.8em; color: rgba(0, 0, 0, 0.5); align-self: center; white-space: nowrap; }
-  .syl-fold summary .chev { align-self: start; padding-top: 0.3em; }
+  .syl-fold summary .n, .syl-fold summary .t, .syl-fold summary .c { align-self: baseline; }
+  .syl-fold summary .c { font-size: 0.8em; white-space: nowrap; }
+  .syl-fold summary .chev { align-self: start; margin-top: -0.03em; }
   .syl-fold summary .chev svg { transform: rotate(-90deg); }
   .syl-fold details[open] summary .chev svg { transform: none; }
   .syl-fold details[open] summary .c { visibility: hidden; }
-  .syl-fold .rs { padding: 0 0 0.9em 3.3em; }
+  .syl-fold .rs { padding: 0 0 0.55em 3.3em; }
 }
 
 /* The Novum Organum and the Large Hadron Collider under the history of
