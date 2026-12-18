@@ -866,18 +866,56 @@ html.lightbox-open { overflow: hidden; }
 .syl-table td { vertical-align: top; padding: 0.75em 1em 0.75em 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
 .syl-table td:last-child, .syl-table th:last-child { padding-right: 0; }
 .syl-table td.n { width: 1.6em; }
-.syl-table td.t { width: 30%; }
+.syl-table td.x, .syl-table th:first-child { width: 1.4em; padding-right: 0.2em; }
+.syl-table .rc { display: none; color: rgba(0, 0, 0, 0.5); }
+.syl-table tr.closed .rs { display: none; }
+.syl-table tr.closed .rc { display: block; }
+.syl-table tr.closed td { padding-bottom: 0.75em; }
+/* the arrow: points down when the week is open, right when it is closed */
+.syllabus svg { display: block; width: 1em; height: 1em; fill: none; stroke: rgba(0, 0, 0, 0.55); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
+.syl-tog { display: none; font: inherit; line-height: 0; width: 1.6em; height: 1.6em; margin: -0.1em 0 0 -0.3em; padding: 0.3em; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.syl-ready .syl-tog { display: block; }
+.syl-tog:hover, .syl-tog:focus-visible { background: rgba(0, 0, 0, 0.06); }
+.syl-tog:hover svg { stroke: rgba(0, 0, 0, 0.8); }
+.syl-table tr.closed .syl-tog svg { transform: rotate(-90deg); }
+.syl-ready td.n, .syl-ready td.t, .syl-ready .rc { cursor: pointer; }
+.syl-table td.t { width: 31%; }
 .syl-fold { display: none; }
 @media (max-width: 40em) {
   .syl-table { display: none; }
   .syl-fold { display: block; }
   .syl-fold details { border-top: 1px solid rgba(0, 0, 0, 0.1); }
   .syl-fold details:last-child { border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
-  .syl-fold summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.6em 1fr auto; column-gap: 0.5em; padding: 0.65em 0; }
+  .syl-fold summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.1em 1.4em 1fr auto; column-gap: 0.4em; padding: 0.65em 0; }
   .syl-fold summary::-webkit-details-marker { display: none; }
   .syl-fold summary .c { font-size: 0.8em; color: rgba(0, 0, 0, 0.5); align-self: center; white-space: nowrap; }
-  .syl-fold summary .c::after { content: " +"; }
-  .syl-fold details[open] summary .c::after { content: " \2212"; }
-  .syl-fold .rs { padding: 0 0 0.9em 2.1em; }
+  .syl-fold summary .chev { align-self: start; padding-top: 0.3em; }
+  .syl-fold summary .chev svg { transform: rotate(-90deg); }
+  .syl-fold details[open] summary .chev svg { transform: none; }
+  .syl-fold details[open] summary .c { visibility: hidden; }
+  .syl-fold .rs { padding: 0 0 0.9em 3.3em; }
 }
-.syl-cont tbody tr:first-child td { border-top: 1px solid rgba(0, 0, 0, 0.1); }
+
+/* The Novum Organum and the Large Hadron Collider under the history of
+ * science syllabus: the two pictures side by side at the same height, and
+ * under them the two captions, each taking half the width (the first from
+ * the left edge, the second ending at the right edge). The first column is
+ * the portrait picture's width: 0.580 / (0.580 + 1.777) of the row, less one
+ * gap. On phones: each picture with its caption, one after the other. */
+.pic-pair { --pg: 1.25em; display: grid; grid-template-columns: calc((100% - var(--pg)) * 0.2461) 1fr calc((100% - 2 * var(--pg)) / 2); column-gap: var(--pg); row-gap: 0.5em; margin: 1.35em 0; align-items: start; }
+.pic-pair img { display: block; width: 100%; height: auto; }
+.pic-pair .pp-novum { grid-column: 1; grid-row: 1; }
+.pic-pair .pp-lhc { grid-column: 2 / 4; grid-row: 1; }
+.pic-pair p { margin: 0; line-height: 1.35; }
+.pic-pair .pp-cap-novum { grid-column: 1 / 3; grid-row: 2; text-align: left; }
+.pic-pair .pp-cap-lhc { grid-column: 3; grid-row: 2; text-align: right; }
+@media (max-width: 40em) {
+  .pic-pair { display: flex; flex-direction: column; }
+  .pic-pair img { margin: 0 auto 0.5em; }
+  .pic-pair .pp-novum { width: 60%; order: 1; }
+  .pic-pair .pp-cap-novum { order: 2; }
+  .pic-pair .pp-lhc { order: 3; }
+  .pic-pair .pp-cap-lhc { order: 4; margin-bottom: 0; }
+  .pic-pair p, .pic-pair .pp-cap-novum, .pic-pair .pp-cap-lhc { text-align: center; }
+  .pic-pair p { margin-bottom: 1.35em; }
+}
