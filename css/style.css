@@ -800,3 +800,20 @@ html.lightbox-open { overflow: hidden; }
   .listen-links { display: grid; grid-template-columns: max-content; justify-content: center; }
   .bodycopy a.listen-link { justify-content: center; }
 }
+
+/* ---- Pull quotes (.excerpt) ---------------------------------------------
+ * Each excerpt has its own rule down the left. Separate excerpts from one
+ * piece sit one after another with a gap that breaks the rule; a passage
+ * of several paragraphs stays inside one blockquote, under one unbroken rule.
+ */
+.article blockquote.excerpt {
+  clear: both;
+  margin: 0 0 var(--line) 0.1em;
+  padding: 0 0 0 var(--g);
+  border-left: 2px solid rgb(215, 224, 236);
+  font-style: italic;
+}
+.article blockquote.excerpt > p:last-child { margin-bottom: 0; }
+.fig-islands { max-width: 397px; margin-left: auto; margin-right: auto; }
+.fig-islands figcaption { margin-top: 0.4em; text-align: center; line-height: 1.35; }
+.article ul { margin: 0 0 var(--line); padding-left: var(--g); }
