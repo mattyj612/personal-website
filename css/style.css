@@ -707,7 +707,7 @@ blockquote.post-quote { margin: 0 0 0 0.25em; padding: 0.1em 0 0.1em 1.25em; bor
 @container article (max-width: 27em) {
   .fig-igpair { width: 100%; }
 }
-.article .nw { white-space: nowrap; }  /* a hyphenated word kept on one line */
+.article .nw, .bodycopy .nw { white-space: nowrap; }  /* a hyphenated word kept on one line */
 .fig-75 { width: 75%; margin-left: auto; margin-right: auto; }  /* a smaller video, centered (phones: full width) */
 @container article (max-width: 20em) {
   .fig-75 { width: 100%; }
@@ -844,3 +844,10 @@ html.lightbox-open { overflow: hidden; }
   .merch-grid { grid-template-columns: repeat(3, 1fr); }
   .merch-grid .merch-hero { grid-column: span 3; grid-row: auto; }
 }
+
+/* ---- A numbered list set like a paragraph: numerals hang in the left
+ * margin, every line of an item lines up with its first word ---- */
+.bodycopy ol.numbered { list-style: none; counter-reset: num; margin: 1.35em 0; padding-left: 1.6em; }
+.bodycopy ol.numbered > li { counter-increment: num; position: relative; }
+.bodycopy ol.numbered > li + li { margin-top: 0.9em; }
+.bodycopy ol.numbered > li::before { content: counter(num) "."; position: absolute; left: -1.6em; width: 1.1em; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
