@@ -9,6 +9,8 @@
  * there is always another copy on either side to loop into. Each photo's address goes in
  * data-src, not src (see below).
  *
+ * data-direction="right" on the strip: the photos drift to the right instead.
+ *
  * data-lightbox on the strip: clicking a photo shows it large over a darkened page,
  * with an x in the corner. The left and right arrow keys (or a swipe on a phone) go
  * to the previous or next photo. The strip stands still until the x, Esc or a click
@@ -55,6 +57,7 @@
     var imgs = track.querySelectorAll('img, video');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var BASE = reduce ? 0 : 55; // drift, px per second
+    if (root.getAttribute('data-direction') === 'right') BASE = -BASE; // photos drift to the right
     var WHEEL_TAU = 140;        // ms: how closely the strip follows a mouse wheel or trackpad
     var ARROW_TAU = 260;        // ms: how quickly an arrow press glides into place
     var FLING_TAU = 600;        // ms: how quickly leftover speed fades back to the drift
