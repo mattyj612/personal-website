@@ -478,7 +478,10 @@ h2, h1 { text-wrap: balance; }
 
   /* Three per row (not Cargo's four): at four, a word like "Conversation"
    * is wider than its column and runs into the next one. */
-  .thumbnails { margin: -3.25rem; padding: 1.625rem; }
+  /* Horizontal overhang kept inside the page's 2.3rem side padding: at
+   * -3.25rem the grid stuck out past the screen and the page scrolled
+   * sideways. The tiles land in the same places. */
+  .thumbnails { margin: -3.25rem -1.625rem; padding: 1.625rem 0; }
   .thumbnail { width: 33.333%; padding: 1.625rem; }
 
   .site-menu-button {
@@ -917,4 +920,15 @@ html.lightbox-open { overflow: hidden; }
   .pic-pair .pp-novum img { width: 60%; margin: 0 auto; }
   .pic-pair .pp-lhc img { aspect-ratio: auto; }
   .pic-pair figcaption { text-align: center; }
+}
+
+/* A filmstrip photo has no src until its strip nears the screen. Until then
+ * the browser would draw a broken-picture icon and the alt text in its place;
+ * keep the slot empty instead. */
+.filmstrip img:not([src]) { visibility: hidden; }
+
+/* Captions are 1.5rem, which on a phone comes to 12.6px: too small to read
+ * comfortably. Phones get at least 13.5px; laptops are unchanged. */
+@media (max-width: 767px) {
+  small { font-size: max(1.5rem, 13.5px); }
 }
