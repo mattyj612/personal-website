@@ -7,7 +7,7 @@
   <script>
     // Old or mistyped addresses (wrong capitals, a trailing slash or .html)
     // go to the matching page; anything else goes to the homepage.
-    var pages = ["About-Me", "Author-Interviews", "Bands", "Biking", "Book-Reviews", "Essays-Publications", "Hidden-Rivers", "History-of-Science", "Improv", "Interact", "Math-Science-Tutoring", "Musical-Covers", "Piano-Covers-Tutorials", "Piano-Tutorials", "Press-Coverage-CV", "Psychology-Research", "Talks-Original-Songs", "Taylor-Swift", "The-Great-Conversation", "University-Courses", "University-Teaching", "Walking-Tours", "Wongstein", "Writing-Lessons"];
+    var pages = ["About-Me", "Author-Interviews", "Bands", "Biking", "Book-Reviews", "Essays-Publications", "Hidden-Rivers", "History-of-Science", "Improv", "Interact", "Math-Science-Tutoring", "Musical-Covers", "Piano-Covers-Tutorials", "Piano-Tutorials", "Press-Coverage-CV", "Psychology-Research", "Talks-Lectures", "Talks-Original-Songs", "Taylor-Swift", "The-Great-Conversation", "University-Courses", "University-Teaching", "Walking-Tours", "Wongstein", "Writing-Lessons"];
     var p = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/i, '').toLowerCase();
     var match = pages.filter(function (x) { return x.toLowerCase() === p; })[0];
     location.replace(match ? '/' + match : '/');

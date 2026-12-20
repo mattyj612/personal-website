@@ -508,6 +508,10 @@ h2, h1 { text-wrap: balance; }
   /* The menu button stays put while the page scrolls; a patch of the page's
    * own colour behind it keeps text from showing through its lines. */
   .site-menu-button { background: rgb(245, 250, 255); border-radius: 8px; }
+  /* js/site.js tucks it away while the page scrolls down and brings it
+   * back on any scroll up, so it isn't parked over the text being read. */
+  .site-menu-button { transition: transform 0.25s ease, opacity 0.25s ease; }
+  .site-menu-button.is-tucked { transform: translateY(-150%); opacity: 0; pointer-events: none; }
 }
 
 /* ---- Filmstrip ----------------------------------------------------------
@@ -931,4 +935,8 @@ html.lightbox-open { overflow: hidden; }
  * comfortably. Phones get at least 13.5px; laptops are unchanged. */
 @media (max-width: 767px) {
   small { font-size: max(1.5rem, 13.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-button { transition: none; }
 }
