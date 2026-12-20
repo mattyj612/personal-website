@@ -940,3 +940,10 @@ html.lightbox-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .site-menu-button { transition: none; }
 }
+
+/* Photos shown together in rows (Biking). Each row's pictures share one
+ * height and fill the text column: each takes a share of the row equal to
+ * its width-to-height ratio, written on it as --r. */
+.photo-grid { display: flex; flex-direction: column; gap: 6px; }
+.pg-row { display: flex; gap: 6px; }
+.pg-row img { flex: var(--r) 1 0%; min-width: 0; width: 100%; height: auto; display: block; }
